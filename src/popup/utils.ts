@@ -44,8 +44,15 @@ export const isInBlacklist = (blacklist: string[]): boolean => {
   })
 }
 
-export const convertReversedQuotes = (s: string): string => {
-  const counter = { single: 0, double: 0 }
+export interface QuoteCounter {
+  single: number
+  double: number
+}
+
+export const convertReversedQuotes = (
+  s: string,
+  counter: QuoteCounter = { single: 0, double: 0 },
+): string => {
   let ans = ''
   for (const char of s) {
     if (char === '‘' || char === '’') {
